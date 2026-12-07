@@ -84,6 +84,9 @@ flowchart TB
 
 ```text
 .
+├── .github/
+│   ├── workflows/ci.yml                  # CI: oxlint, tsc + Vite build, and production audit
+│   └── dependabot.yml                    # Weekly npm & GitHub Actions dependency updates
 ├── README.md                             # Project overview, architecture & repository map
 ├── .env.example                          # Safe environment variable template
 ├── .cursor/mcp.json.example              # MCP server template (Supabase, Parallel, Cognee)
@@ -117,6 +120,22 @@ flowchart TB
         ├── cognee-search/index.ts        # Cognee Cloud search over morning_lane_dwelly (50 cases)
         └── demo-call/index.ts            # Simulated UK lettings call & live fallback triage
 ```
+
+---
+
+## Local Development & CI
+
+**Prerequisites:** Node.js 22+ and npm.
+
+```bash
+npm ci
+cp .env.example .env.local   # add your Supabase & Vapi public config
+npm run dev                  # start Vite dev server
+npm run lint                 # run oxlint
+npm run build                # TypeScript project build + Vite production bundle
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs linting, TypeScript/Vite build verification, and a production `npm audit` on pushes to `main` and pull requests. Weekly dependency updates are automated via `.github/dependabot.yml`.
 
 ---
 
